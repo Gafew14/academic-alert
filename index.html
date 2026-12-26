@@ -138,12 +138,7 @@ function render(events){
     const date=formatDate(item.Date);
     const name=item.CompetitionName || "ไม่ระบุชื่อการแข่งขัน";
     const subject=item.Subject || "ไม่ระบุกลุ่มวิชา";
-    const startTime = item.StartTime || "";
-    const endTime = item.EndTime || "";
-
-    const time = startTime
-  ? `เวลา ${safe(startTime)}${endTime ? " - " + safe(endTime) : ""}`
-  : "";
+    const time = `เวลา ${safe(item.StartTime || "-")} - ${safe(item.EndTime || "-")}`;
     const venue=item.Venue?`สถานที่ ${safe(item.Venue)}`:"";
     return `<article class="event">
       <div class="datebox"><strong>${safe(date.day)}</strong><span>${safe(date.month)}</span></div>

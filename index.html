@@ -139,9 +139,9 @@ function render(events){
     const name=item.CompetitionName || "ไม่ระบุชื่อการแข่งขัน";
     const subject=item.Subject || "ไม่ระบุกลุ่มวิชา";
     const startTime = item.StartTime || "";
-const endTime = item.EndTime || "";
+    const endTime = item.EndTime || "";
 
-const time = startTime
+    const time = startTime
   ? `เวลา ${safe(startTime)}${endTime ? " - " + safe(endTime) : ""}`
   : "";
     const venue=item.Venue?`สถานที่ ${safe(item.Venue)}`:"";

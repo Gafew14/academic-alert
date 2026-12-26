@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17243b">
+  <title>ACADEMIC ALERT | ปฏิทินการแข่งขัน</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+    :root{--navy:#17243b;--cream:#f7f0df;--paper:#fffdf7;--yellow:#f4c84a;--red:#d95b45;--ink:#243047;--muted:#77766f;--line:#e8dfca;--green:#537c62}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:'Prompt',sans-serif}
+    .topbar{background:var(--navy);color:#fff;padding:14px 5vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:'Kanit',sans-serif;font-weight:700;letter-spacing:.5px}
+    .logo{width:42px;height:42px;border:2px solid var(--yellow);border-radius:12px;display:grid;place-items:center;color:var(--yellow);font-size:22px;transform:rotate(-4deg)}
+    .brand small{display:block;font:300 10px 'Prompt',sans-serif;letter-spacing:2px;color:#d9d6ca}
+    .status{font-size:12px;color:#f8dfa0;border:1px solid #596176;padding:6px 10px;border-radius:30px}
+    .hero{padding:44px 5vw 35px;position:relative;overflow:hidden;background:var(--navy);color:white}
+    .hero:after{content:"";position:absolute;width:240px;height:240px;border:1px dashed #778097;border-radius:50%;right:5%;top:-90px;opacity:.6}
+    .hero-inner{max-width:1100px;margin:auto;position:relative;z-index:1}
+    .eyebrow{color:var(--yellow);font-size:12px;letter-spacing:2px;font-weight:600}
+    h1{font:700 clamp(32px,6vw,58px)/1.12 'Kanit',sans-serif;margin:12px 0}
+    h1 span{color:var(--yellow)}
+    .hero p{max-width:620px;color:#e2e2df;line-height:1.8;margin:0}
+    .scribble{display:inline-block;color:var(--navy);background:var(--yellow);padding:5px 13px;transform:rotate(-2deg);font-weight:600;margin-top:22px}
+    main{max-width:1100px;margin:28px auto;padding:0 5vw 60px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+    .stat{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px 17px;box-shadow:3px 4px 0 #e8dfca}
+    .stat b{font:600 27px 'Kanit',sans-serif;color:var(--navy);display:block}
+    .stat span{font-size:12px;color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}
+    h2{font:600 25px 'Kanit',sans-serif;margin:0;color:var(--navy)}
+    .section-head p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+    .tools{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:10px;flex-wrap:wrap}
+    input,select{font:400 14px 'Prompt',sans-serif;border:1px solid var(--line);background:#fffdf8;border-radius:10px;padding:12px;color:var(--ink);min-width:0}
+    input{flex:1;min-width:190px}
+    select{min-width:145px}
+    button{font:500 14px 'Prompt',sans-serif;border:0;border-radius:10px;padding:11px 17px;background:var(--yellow);color:var(--navy);cursor:pointer}
+    button.secondary{background:var(--navy);color:white}
+    button:hover{filter:brightness(.96)}
+    .list{display:grid;gap:12px;margin-top:15px}
+    .event{display:grid;grid-template-columns:90px 1fr auto;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:3px 4px 0 #e8dfca}
+    .datebox{background:#f4e8c9;border-radius:11px;text-align:center;padding:9px 5px;color:var(--navy)}
+    .datebox strong{display:block;font:700 27px 'Kanit',sans-serif;line-height:1.1}
+    .datebox span{font-size:11px}
+    .event h3{font:600 17px 'Kanit',sans-serif;margin:0 0 4px}
+    .meta{font-size:12px;color:var(--muted);line-height:1.8}
+    .tag{display:inline-block;font-size:11px;background:#f8e7df;color:#a34434;padding:5px 9px;border-radius:20px;white-space:nowrap}
+    .empty{background:var(--paper);border:1px dashed #cfc4aa;border-radius:15px;text-align:center;padding:35px 15px;color:var(--muted)}
+    .empty b{display:block;color:var(--navy);font:600 18px 'Kanit',sans-serif;margin-bottom:5px}
+    .notice{font-size:12px;color:var(--muted);margin-top:13px;line-height:1.7}
+    footer{background:var(--navy);color:#e5e2d8;text-align:center;padding:22px 5vw;font-size:12px}
+    footer strong{color:var(--yellow);font-family:'Kanit',sans-serif;letter-spacing:1px}
+    .loading{padding:25px;text-align:center;color:var(--muted)}
+    @media(max-width:620px){.stats{gap:8px}.stat{padding:12px}.stat b{font-size:23px}.event{grid-template-columns:67px 1fr;gap:11px;padding:12px}.event .tag{grid-column:2;justify-self:start}.datebox strong{font-size:23px}.section-head{align-items:start;flex-direction:column}.topbar{padding:12px 5vw}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo">✦</div><div>ACADEMIC ALERT<small>LEARN • COMPETE • ACHIEVE</small></div></div>
+    <div class="status">● ระบบปฏิทินการแข่งขัน</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">YOUR ACADEMIC COMPETITION HUB</div>
+      <h1>พร้อมแข่ง<br><span>ไม่พลาดทุกวันสำคัญ</span></h1>
+      <p>รวมกำหนดการแข่งขันทางวิชาการไว้ในที่เดียว ค้นหาง่าย วางแผนทัน และเตรียมตัวได้อย่างมั่นใจ</p>
+      <div class="scribble">✎ จดวันไว้ แล้วไปคว้าความสำเร็จ!</div>
+    </div>
+  </section>
+
+  <main>
+    <section class="stats">
+      <div class="stat"><b id="totalCount">—</b><span>รายการแข่งขันทั้งหมด</span></div>
+      <div class="stat"><b id="upcomingCount">—</b><span>รายการที่กำลังจะมาถึง</span></div>
+      <div class="stat"><b id="subjectCount">—</b><span>กลุ่มวิชาที่มีการแข่งขัน</span></div>
+    </section>
+
+    <div class="section-head">
+      <div><h2>✦ ปฏิทินการแข่งขัน</h2><p>ค้นหารายการและกำหนดการที่ต้องการ</p></div>
+    </div>
+    <section class="tools">
+      <input id="searchInput" type="search" placeholder="ค้นหาชื่อการแข่งขันหรือวิชา...">
+      <select id="subjectFilter"><option value="">ทุกกลุ่มวิชา</option></select>
+      <button id="searchBtn">ค้นหา</button>
+      <button class="secondary" id="resetBtn">แสดงทั้งหมด</button>
+    </section>
+
+    <div class="section-head">
+      <div><h2>รายการแข่งขัน</h2><p id="resultCaption">กำลังโหลดข้อมูลจากฐานข้อมูล...</p></div>
+    </div>
+    <div id="eventList" class="list"><div class="loading">กำลังเชื่อมต่อฐานข้อมูล...</div></div>
+    <p class="notice">หมายเหตุ: ข้อมูลบนเว็บไซต์ดึงจาก Google Sheets ผ่านระบบ ACADEMIC ALERT หากยังไม่มีรายการแข่งขัน กรุณาเพิ่มข้อมูลในชีต Competitions</p>
+  </main>
+
+  <footer><strong>ACADEMIC ALERT</strong><br>ปฏิทินการแข่งขันทางวิชาการ • วางแผนดี มีชัยไปกว่าครึ่ง</footer>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwqA42y_8qeSIdvA4lHJRMwKlXzuCTAdbV6UTIggr8sUCwRQSy2l5Alvk2ebnsR_LOm/exec";
+let allEvents = [];
+
+function jsonp(params) {
+  return new Promise((resolve, reject) => {
+    const callbackName = "academicAlertCallback_" + Date.now() + "_" + Math.floor(Math.random()*10000);
+    const script = document.createElement("script");
+    const timeout = setTimeout(() => { cleanup(); reject(new Error("หมดเวลารอข้อมูลจากเซิร์ฟเวอร์")); }, 15000);
+    function cleanup(){ clearTimeout(timeout); delete window[callbackName]; script.remove(); }
+    window[callbackName] = data => { cleanup(); resolve(data); };
+    script.onerror = () => { cleanup(); reject(new Error("เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ")); };
+    const query = new URLSearchParams({...params, callback:callbackName});
+    script.src = API_URL + "?" + query.toString();
+    document.body.appendChild(script);
+  });
+}
+
+function safe(value){return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function parseDate(value){
+  if(!value) return null;
+  const s=String(value);
+  let d;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const [y,m,day]=s.split("-").map(Number);d=new Date(y,m-1,day);}
+  else d=new Date(value);
+  return isNaN(d.getTime())?null:d;
+}
+function formatDate(value){
+  const d=parseDate(value); if(!d)return {day:"—",month:"ไม่ระบุ"};
+  return {day:d.getDate(),month:d.toLocaleDateString("th-TH",{month:"short"})};
+}
+function render(events){
+  const list=document.getElementById("eventList");
+  document.getElementById("resultCaption").textContent=`พบ ${events.length} รายการ`;
+  if(!events.length){
+    list.innerHTML='<div class="empty"><b>ยังไม่มีรายการแข่งขัน</b>เมื่อเพิ่มข้อมูลในชีต Competitions รายการจะแสดงที่หน้านี้โดยอัตโนมัติ</div>';
+    return;
+  }
+  list.innerHTML=events.map(item=>{
+    const date=formatDate(item.Date);
+    const name=item.CompetitionName || "ไม่ระบุชื่อการแข่งขัน";
+    const subject=item.Subject || "ไม่ระบุกลุ่มวิชา";
+    const time=item.StartTime?`เวลา ${safe(item.StartTime)}`:"";
+    const venue=item.Venue?`สถานที่ ${safe(item.Venue)}`:"";
+    return `<article class="event">
+      <div class="datebox"><strong>${safe(date.day)}</strong><span>${safe(date.month)}</span></div>
+      <div><h3>${safe(name)}</h3><div class="meta">${safe(subject)}${time?" • "+time:""}${venue?"<br>"+venue:""}</div></div>
+      <span class="tag">${safe(item.Status || "กำหนดการแข่งขัน")}</span>
+    </article>`;
+  }).join("");
+}
+function applyFilters(){
+  const keyword=document.getElementById("searchInput").value.trim().toLowerCase();
+  const subject=document.getElementById("subjectFilter").value;
+  const filtered=allEvents.filter(item=>{
+    const hay=`${item.Subject||""} ${item.CompetitionName||""}`.toLowerCase();
+    return (!keyword||hay.includes(keyword))&&(!subject||item.Subject===subject);
+  });
+  render(filtered);
+}
+async function loadEvents(){
+  const list=document.getElementById("eventList");
+  try{
+    const result=await jsonp({action:"list"});
+    if(!result || result.success!==true) throw new Error(result?.message || "ไม่สามารถอ่านข้อมูลได้");
+    allEvents=Array.isArray(result.data)?result.data:[];
+    const subjects=[...new Set(allEvents.map(x=>x.Subject).filter(Boolean))].sort();
+    document.getElementById("subjectFilter").innerHTML='<option value="">ทุกกลุ่มวิชา</option>'+subjects.map(s=>`<option value="${safe(s)}">${safe(s)}</option>`).join("");
+    const today=new Date();today.setHours(0,0,0,0);
+    const upcoming=allEvents.filter(x=>{const d=parseDate(x.Date);return d&&d>=today;}).length;
+    document.getElementById("totalCount").textContent=allEvents.length;
+    document.getElementById("upcomingCount").textContent=upcoming;
+    document.getElementById("subjectCount").textContent=subjects.length;
+    render(allEvents);
+  }catch(error){
+    list.innerHTML=`<div class="empty"><b>เชื่อมต่อข้อมูลไม่สำเร็จ</b>${safe(error.message)}<br><br><button onclick="loadEvents()">ลองอีกครั้ง</button></div>`;
+    document.getElementById("resultCaption").textContent="เกิดข้อผิดพลาดในการโหลดข้อมูล";
+  }
+}
+document.getElementById("searchBtn").addEventListener("click",applyFilters);
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  document.getElementById("searchInput").value="";
+  document.getElementById("subjectFilter").value="";
+  render(allEvents);
+});
+document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")applyFilters();});
+document.getElementById("subjectFilter").addEventListener("change",applyFilters);
+loadEvents();
+</script>
+</body>
+</html>
